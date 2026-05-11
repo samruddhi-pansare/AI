@@ -1,0 +1,89 @@
+# Breadth First Search (BFS) using User Input
+# Undirected Graph
+
+from collections import deque
+
+# BFS Function
+def bfs(start, visited, graph):
+
+    # Create Queue
+    queue = deque()
+
+    # Mark starting vertex as visited
+    visited.add(start)
+
+    # Insert into queue
+    queue.append(start)
+
+    while queue:
+
+        # Remove first element from queue
+        vertex = queue.popleft()
+
+        # Print current vertex
+        print(vertex, end=" ")
+
+        # Visit adjacent vertices
+        for neighbour in graph[vertex]:
+
+            # If neighbour is not visited
+            if neighbour not in visited:
+
+                # Mark as visited
+                visited.add(neighbour)
+
+                # Add to queue
+                queue.append(neighbour)
+
+
+# -------- MAIN PROGRAM --------
+
+# Number of vertices
+n = int(input("Enter number of vertices: "))
+
+# Create empty graph
+graph = {}
+
+# Input vertices
+print("\nEnter vertex names:")
+
+for i in range(n):
+
+    vertex = input(f"Vertex {i+1}: ")
+
+    # Create empty adjacency list
+    graph[vertex] = []
+
+
+# Number of edges
+e = int(input("\nEnter number of edges: "))
+
+print("\nEnter edges (vertex1 vertex2):")
+
+# Input edges
+for i in range(e):
+
+    v1, v2 = input(f"Edge {i+1}: ").split()
+
+    # Undirected Graph
+    graph[v1].append(v2)
+    graph[v2].append(v1)
+
+
+# Display graph
+print("\nGraph Representation:")
+
+for vertex in graph:
+    print(vertex, "->", graph[vertex])
+
+
+# Starting vertex
+start = input("\nEnter starting vertex for BFS: ")
+
+
+# BFS Traversal
+visited = set()
+
+print("\nBFS Traversal:")
+
+bfs(start, visited, graph)

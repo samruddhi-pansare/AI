@@ -1,0 +1,71 @@
+# Depth First Search (DFS) using User Input
+# Undirected Graph
+
+# Recursive DFS Function
+def dfs(vertex, visited, graph):
+
+    # Mark current vertex as visited
+    visited.add(vertex)
+
+    # Print current vertex
+    print(vertex, end=" ")
+
+    # Visit all adjacent vertices
+    for neighbour in graph[vertex]:
+
+        # If neighbour is not visited
+        if neighbour not in visited:
+            dfs(neighbour, visited, graph)
+
+
+# -------- MAIN PROGRAM --------
+
+# Number of vertices
+n = int(input("Enter number of vertices: "))
+
+# Create empty graph
+graph = {}
+
+# Input vertices
+print("\nEnter vertex names:")
+
+for i in range(n):
+
+    vertex = input(f"Vertex {i+1}: ")
+
+    # Create empty adjacency list
+    graph[vertex] = []
+
+
+# Number of edges
+e = int(input("\nEnter number of edges: "))
+
+print("\nEnter edges (vertex1 vertex2):")
+
+# Input edges
+for i in range(e):
+
+    v1, v2 = input(f"Edge {i+1}: ").split()
+
+    # Undirected Graph
+    graph[v1].append(v2)
+    graph[v2].append(v1)
+
+
+# Display graph
+print("\nGraph Representation:")
+
+for vertex in graph:
+    print(vertex, "->", graph[vertex])
+
+
+# Starting vertex
+start = input("\nEnter starting vertex for DFS: ")
+
+
+# DFS Traversal
+visited = set()
+
+print("\nDFS Traversal:")
+
+dfs(start, visited, graph)

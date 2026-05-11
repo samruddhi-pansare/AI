@@ -1,0 +1,56 @@
+# AI Style Customer Interaction Chatbot in Python
+
+print("====================================")
+print("   WELCOME TO SMART CHATBOT")
+print("====================================")
+print("Type 'bye' to exit\n")
+
+name = input("Enter Your Name: ")
+
+print(f"\nHello {name}! How can I help you today?\n")
+
+while True:
+
+    user = input("You : ").lower()
+
+    # Greetings
+    if user in ["hi", "hello", "hey"]:
+        print("Bot : Hello! Welcome to our customer support service.")
+
+    # Asking Name
+    elif "your name" in user:
+        print("Bot : I am SmartBot, your virtual assistant.")
+
+    # Price
+    elif "price" in user or "cost" in user:
+        print("Bot : Our products start from Rs. 999.")
+
+    # Timing
+    elif "timing" in user or "open" in user:
+        print("Bot : We are open from 9 AM to 9 PM.")
+
+    # Location
+    elif "location" in user or "address" in user:
+        print("Bot : We are located in Pune, Maharashtra.")
+
+    # Contact
+    elif "contact" in user or "phone" in user:
+        print("Bot : Contact us at +91-9876543210.")
+
+    # Help
+    elif "help" in user:
+        print("Bot : You can ask about price, location, timing or contact details.")
+
+    # Thank You
+    elif "thank" in user:
+        print("Bot : You're welcome! Happy to help you.")
+
+    # Exit
+    elif user == "bye":
+        print(f"Bot : Goodbye {name}! Have a wonderful day.")
+        break
+
+    # Default Response
+    else:
+        print("Bot : Sorry, I didn't understand that.")
+

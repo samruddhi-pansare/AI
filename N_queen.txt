@@ -1,0 +1,55 @@
+def is_safe(board, row, col, n):
+    # Check column
+    for i in range(row):
+        if board[i] == col:
+            return False
+
+    # Check upper-left diagonal
+    for i, j in zip(range(row-1, -1, -1), range(col-1, -1, -1)):
+        if board[i] == j:
+            return False
+
+    # Check upper-right diagonal
+    for i, j in zip(range(row-1, -1, -1), range(col+1, n)):
+        if board[i] == j:
+            return False
+
+    return True
+
+
+def solve_nqueens_util(board, row, n, solutions):
+    # If all queens are placed
+    if row == n:
+        solutions.append(board[:])
+        return
+
+    for col in range(n):
+        # Branch & Bound: only explore safe branches
+        if is_safe(board, row, col, n):
+            board[row] = col  # place queen
+            solve_nqueens_util(board, row + 1, n, solutions)
+            board[row] = -1   # backtrack
+
+
+def solve_nqueens(n):
+    board = [-1] * n
+    solutions = []
+
+    solve_nqueens_util(board, 0, n, solutions)
+
+    return solutions
+
+
+# ---------------- MAIN ----------------
+n = int(input("Enter value of N: "))
+
+solutions = solve_nqueens(n)
+
+print(f"\nTotal Solutions: {len(solutions)}\n")
+
+for idx, sol in enumerate(solutions):
+    print(f"Solution {idx + 1}:")
+    for i in range(n):
+        row = ["Q" if sol[i] == j else "." for j in range(n)]
+        print(" ".join(row))
+    print()

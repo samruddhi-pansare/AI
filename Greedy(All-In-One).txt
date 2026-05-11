@@ -1,0 +1,181 @@
+import heapq
+
+# -------------------------------------------------
+# I. SELECTION SORT (Greedy idea: pick minimum each time)
+# -------------------------------------------------
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i+1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+
+# -------------------------------------------------
+# II. PRIM'S MST (Greedy - pick minimum edge)
+# -------------------------------------------------
+def prim_mst(graph):
+    n = len(graph)
+    visited = [False] * n
+    min_heap = [(0, 0)]  # (weight, node)
+    total_cost = 0
+
+    while min_heap:
+        wt, u = heapq.heappop(min_heap)
+
+        if visited[u]:
+            continue
+
+        visited[u] = True
+        total_cost += wt
+
+        for v in range(n):
+            if graph[u][v] != 0 and not visited[v]:
+                heapq.heappush(min_heap, (graph[u][v], v))
+
+    return total_cost
+
+
+# -------------------------------------------------
+# III. KRUSKAL'S MST (Greedy - sort edges)
+# -------------------------------------------------
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, a, b):
+        self.parent[self.find(a)] = self.find(b)
+
+
+def kruskal_mst(n, edges):
+    edges.sort(key=lambda x: x[2])
+    dsu = DSU(n)
+    cost = 0
+
+    for u, v, wt in edges:
+        if dsu.find(u) != dsu.find(v):
+            dsu.union(u, v)
+            cost += wt
+
+    return cost
+
+
+# -------------------------------------------------
+# IV. JOB SCHEDULING (Greedy by profit)
+# -------------------------------------------------
+def job_scheduling(jobs):
+    jobs.sort(key=lambda x: x[2], reverse=True)  # sort by profit
+    max_deadline = max(job[1] for job in jobs)
+
+    slot = [-1] * (max_deadline + 1)
+    profit = 0
+
+    for job in jobs:
+        job_id, deadline, prof = job
+        for t in range(deadline, 0, -1):
+            if slot[t] == -1:
+                slot[t] = job_id
+                profit += prof
+                break
+
+    return profit
+
+
+# -------------------------------------------------
+# V & VI. DIJKSTRA (Single Source Shortest Path)
+# -------------------------------------------------
+def dijkstra(graph, src):
+    n = len(graph)
+    dist = [float('inf')] * n
+    dist[src] = 0
+    pq = [(0, src)]
+
+    while pq:
+        d, u = heapq.heappop(pq)
+
+        for v in range(n):
+            if graph[u][v] != 0:
+                if dist[v] > d + graph[u][v]:
+                    dist[v] = d + graph[u][v]
+                    heapq.heappush(pq, (dist[v], v))
+
+    return dist
+
+
+# -------------------------------------------------
+# MENU DRIVER
+# -------------------------------------------------
+def main():
+    print("\n--- GREEDY ALGORITHM MENU ---")
+    print("1. Selection Sort")
+    print("2. Prim's MST")
+    print("3. Kruskal's MST")
+    print("4. Job Scheduling")
+    print("5. Dijkstra (Shortest Path)")
+
+    choice = int(input("\nEnter choice: "))
+
+    # 1. Selection Sort
+    if choice == 1:
+        arr = [64, 25, 12, 22, 11]
+        print("Sorted Array:", selection_sort(arr))
+
+    # 2. Prim's MST
+    elif choice == 2:
+        graph = [
+            [0, 2, 0, 6, 0],
+            [2, 0, 3, 8, 5],
+            [0, 3, 0, 0, 7],
+            [6, 8, 0, 0, 9],
+            [0, 5, 7, 9, 0]
+        ]
+        print("Prim MST Cost:", prim_mst(graph))
+
+    # 3. Kruskal's MST
+    elif choice == 3:
+        n = 4
+        edges = [
+            (0, 1, 10),
+            (0, 2, 6),
+            (0, 3, 5),
+            (1, 3, 15),
+            (2, 3, 4)
+        ]
+        print("Kruskal MST Cost:", kruskal_mst(n, edges))
+
+    # 4. Job Scheduling
+    elif choice == 4:
+        jobs = [
+            ('A', 2, 100),
+            ('B', 1, 19),
+            ('C', 2, 27),
+            ('D', 1, 25),
+            ('E', 3, 15)
+        ]
+        print("Max Profit:", job_scheduling(jobs))
+
+    # 5. Dijkstra
+    elif choice == 5:
+        graph = [
+            [0, 10, 0, 30, 100],
+            [10, 0, 50, 0, 0],
+            [0, 50, 0, 20, 10],
+            [30, 0, 20, 0, 60],
+            [100, 0, 10, 60, 0]
+        ]
+        print("Shortest distances:", dijkstra(graph, 0))
+
+    else:
+        print("Invalid choice")
+
+
+# Run program
+main()
